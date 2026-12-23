@@ -15,6 +15,13 @@ The site only counts the money. It does not handle payments.
 - Log a cigarette with one click, or add it later with date and time
 - Both people see new entries live
 - Balance for each person, month calendar and full history
+- Settle up: the person who is owed money confirms the payment
+- Jokers that make one weekday cigarette free: one per month in the first three months, then one per quarter
+- Weekly streak with personal record
+- Money saved and estimated life gained (about 20 minutes per cigarette, population average)
+- Statistics by weekday and time of day
+- Cheeky messages after every entry
+- Can be added to the phone's home screen
 - Withdrawn entries stay visible, crossed out
 
 The interface is in German.
@@ -26,6 +33,7 @@ The interface is in German.
 | `index.html` | Page structure and texts |
 | `style.css` | Colours, fonts, layout |
 | `app.js` | Logic for entries, balances and calendar |
+| `manifest.json`, `icon-*.png` | App name and icon for the home screen |
 | `db.js` | Connection to the Firebase Realtime Database |
 
 ## Run locally
@@ -57,7 +65,8 @@ Locally, the site runs in test mode and saves entries only in that browser.
 
 ## Change the rules
 
-`START` (start date) and `FEE` (amount) are at the top of `app.js`.
+`START` (start date) and `FEE` (amount) are at the top of `app.js`,
+together with the messages (`SPRUECHE`).
 The texts in `index.html` and `app.js` have to be changed separately.
 
 ## Privacy

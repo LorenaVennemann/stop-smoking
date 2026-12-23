@@ -25,7 +25,7 @@ input{font-size:16px;border:1.5px solid var(--soft);background:var(--bg);color:v
 .big{background:#3b1236;color:#fff;border-color:#3b1236;font-size:20px;font-weight:700;min-height:60px;padding:12px 24px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:grid;gap:3px;font-size:15px}
 .txt{border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;margin-right:14px}
-#msg{font-weight:700}
+#msg{font-weight:700;font-size:20px;line-height:1.25;flex:1 1 260px}#msg:empty{display:none}
 
 .lower{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 @media(max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}}
@@ -41,3 +41,21 @@ input{font-size:16px;border:1.5px solid var(--soft);background:var(--bg);color:v
 #list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 #list small{font-size:14px;color:var(--soft);display:block}#list strong{overflow-wrap:anywhere}#list em{font-style:normal;font-weight:700;color:var(--hot)}
 #list .del strong{text-decoration:line-through}#list button{font-size:14px;padding:4px 10px;border-color:var(--line)}
+
+#abr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px;padding-top:16px;border-top:1px solid #7a4a73}
+#abr strong{font-size:22px;line-height:1.2}#abr small{flex-basis:100%;font-size:15px;color:#e9cfe5}
+#zahl{background:var(--note);color:#2b0d28;border-color:var(--note);font-weight:700}
+.duo .jk{color:var(--note)}
+h3{font-size:18px;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+.spar{border-bottom:1px solid var(--line)}.spar .duo{margin:16px 0}
+.geld{font-size:clamp(26px,6vw,48px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.leben{font-weight:700;color:var(--p1)}
+.stats{border-top:1px solid var(--line)}#wer{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 20px}
+:root{--p1:light-dark(#8a2f7e,#e39ad8);--p2:light-dark(#e0a500,#ffcf24)}
+.a{--p:var(--p1)}.b{--p:var(--p2)}
+.wer::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--p);margin-right:6px}
+.st{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;font-size:15px}
+#stag .st{grid-template-columns:2em minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2}.bar i{height:12px;min-width:2px;border-radius:0 3px 3px 0;background:var(--p)}
+#kontobox{margin-top:24px}#konto{margin:0;padding-left:18px}
+.btns{display:flex;flex-direction:column;gap:6px}
