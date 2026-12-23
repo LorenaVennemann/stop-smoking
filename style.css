@@ -1,3 +1,4 @@
+/* Grundlagen: Farben, Schrift, Buttons */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1b);--ink:light-dark(#2b0d28,#fbeef8);--soft:light-dark(#6d5269,#c9adc4);--line:light-dark(#e6dbe4,#4a2a46);--free:light-dark(#fff1b8,#4b3a1c);--field:#3b1236;--note:#ffcf24;--hot:light-dark(#d2321c,#ff7a63);--hotink:light-dark(#fff,#2b0d28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -11,6 +12,7 @@ input{font-size:16px;border:1.5px solid var(--soft);background:var(--bg);color:v
 :focus-visible{outline:3px solid var(--note);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* Oberer Bereich: Guthaben und Eintragen */
 .top{background:var(--field);color:#fff}.top .lead{color:#e9cfe5;max-width:60ch}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,56px);margin-top:clamp(20px,3vw,36px)}
 .duo h2{overflow-wrap:anywhere}.sum{font-size:clamp(38px,9vw,84px);font-weight:700;line-height:1;margin:4px 0;font-variant-numeric:tabular-nums}
@@ -27,6 +29,7 @@ input{font-size:16px;border:1.5px solid var(--soft);background:var(--bg);color:v
 .txt{border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;margin-right:14px}
 #msg{font-weight:700;font-size:20px;line-height:1.25;flex:1 1 260px}#msg:empty{display:none}
 
+/* Unterer Bereich: Kalender und Liste */
 .lower{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 @media(max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}}
 .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.head button{width:44px;padding:0;font-size:20px}
@@ -42,6 +45,7 @@ input{font-size:16px;border:1.5px solid var(--soft);background:var(--bg);color:v
 #list small{font-size:14px;color:var(--soft);display:block}#list strong{overflow-wrap:anywhere}#list em{font-style:normal;font-weight:700;color:var(--hot)}
 #list .del strong{text-decoration:line-through}#list button{font-size:14px;padding:4px 10px;border-color:var(--line)}
 
+/* Abrechnung, Gespart, Statistik */
 #abr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px;padding-top:16px;border-top:1px solid #7a4a73}
 #abr strong{font-size:22px;line-height:1.2}#abr small{flex-basis:100%;font-size:15px;color:#e9cfe5}
 #zahl{background:var(--note);color:#2b0d28;border-color:var(--note);font-weight:700}
@@ -63,3 +67,10 @@ h3{font-size:18px;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
 /* Vape */
 #vape{background:transparent;color:#3b1236}
 .act select{font:inherit;min-height:44px;border-radius:8px;border:1.5px solid #2b0d28;background:#fff;color:#2b0d28;padding:8px 12px;color-scheme:light}
+
+/* TWINT */
+#pay{display:grid;gap:10px;justify-items:start;border:2px solid #2b0d28;border-radius:8px;padding:16px}
+#pay strong{font-size:20px;line-height:1.25}#pay small{font-size:15px}
+#twint{display:inline-block;border-radius:8px;text-decoration:none;cursor:pointer;background:#b3230f;border:1.5px solid #b3230f}
+#twf{display:grid;gap:12px;margin-top:8px}#ios{display:grid;gap:8px;max-width:60ch}
+.btn{display:inline-block;min-height:44px;padding:8px 16px;border:1.5px solid #2b0d28;border-radius:8px;color:inherit;text-decoration:none}

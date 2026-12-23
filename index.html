@@ -22,6 +22,7 @@
 
 <section class="band act"><div class="in">
 <p id="status">Wird geladen …</p>
+<div id="pay" hidden><strong id="payt"></strong><a class="big" id="twint" role="button" tabindex="0"></a><small id="payi"></small></div>
 <div id="join" hidden>
 <div class="row" id="iam"></div>
 <form class="row" id="nameform"><label>Dein Name<input id="nick" maxlength="20" required autocomplete="off"></label><button class="big" style="font-size:16px;min-height:44px;padding:8px 18px">Speichern</button></form>
@@ -29,7 +30,12 @@
 <form class="row" id="runde" hidden><label>Habt ihr schon eine Runde? Link einfügen<input id="rl" autocomplete="off" required></label><button>Beitreten</button></form>
 <div id="log" hidden>
 <div class="row"><button class="big" id="now">Ich habe geraucht</button><button class="big" id="vape">Ich habe gevapt</button></div>
-<div><button class="txt" id="lateb" aria-expanded="false">Später nachtragen</button><button class="txt" id="ren">Namen ändern</button><button class="txt" id="share">Link kopieren</button><button class="txt" id="sw">Nicht du?</button></div>
+<div><button class="txt" id="lateb" aria-expanded="false">Später nachtragen</button><button class="txt" id="ren">Namen ändern</button><button class="txt" id="twb">TWINT einrichten</button><button class="txt" id="share">Link kopieren</button><button class="txt" id="sw">Nicht du?</button></div>
+<form id="twf" hidden>
+<div class="row"><label>Deine Handynummer, damit du Geld bekommst<input id="tel" type="tel" autocomplete="tel" placeholder="079 123 45 67" required></label><button>Speichern</button></div>
+<div id="ios"><p>iPhone: Such einmal deine TWINT-App. Tipp auf den Knopf, bis sie sich öffnet. Meldet Safari eine ungültige Adresse, schliess die Meldung und tipp nochmals.</p>
+<div class="row"><a class="btn" id="probe"></a><button type="button" id="weiter" hidden>Falsche App, weitersuchen</button></div></div>
+</form>
 <form class="row" id="late" hidden><label>Was<select id="la"><option value="zig">Zigarette</option><option value="vape">Vape</option></select></label><label>Tag<input type="date" id="ld" required></label><label>Uhrzeit<input type="time" id="lt" required></label><button>Eintragen</button></form>
 </div>
 <div class="row" role="status"><p id="msg"></p><button id="jok" hidden>Joker einsetzen</button><button id="undo" hidden>Rückgängig</button></div>
@@ -40,6 +46,7 @@
 <div class="duo" id="sparen"></div>
 <button id="sparb">Meine Angaben ändern</button>
 <form class="row" id="sparf" hidden><label>Zigaretten pro Tag früher<input id="cig" type="number" min="0.1" max="100" step="any" inputmode="decimal" required></label><label>Preis pro Päckli (20 Stück) in CHF<input id="preis" type="number" min="0.1" max="100" step="any" inputmode="decimal" required></label><button>Speichern</button></form>
+<p class="note">Lebenszeit: rund 20 Minuten pro nicht gerauchte Zigarette. Das ist ein Durchschnitt aus einer Studie des University College London, keine persönliche Prognose. Vape zählt hier nicht mit.</p>
 </div></section>
 
 <main class="band"><div class="in lower">
