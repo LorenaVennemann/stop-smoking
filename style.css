@@ -59,3 +59,7 @@ h3{font-size:18px;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
 .bar{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2}.bar i{height:12px;min-width:2px;border-radius:0 3px 3px 0;background:var(--p)}
 #kontobox{margin-top:24px}#konto{margin:0;padding-left:18px}
 .btns{display:flex;flex-direction:column;gap:6px}
+
+/* Vape */
+#vape{background:transparent;color:#3b1236}
+.act select{font:inherit;min-height:44px;border-radius:8px;border:1.5px solid #2b0d28;background:#fff;color:#2b0d28;padding:8px 12px;color-scheme:light}

@@ -3,6 +3,7 @@ const START='2027-01-01',FEE=10;
 const MIN_PRO_ZIG=20; 
 const SPRUECHE={
   woche:['Scheisse, nicht gut!','Looser!','{andere} sagt danke für den Zehner.','Ernsthaft, {ich}? Unter der Woche?','Teuerste Zigarette der Schweiz: 10 Franken das Stück.','Das war jetzt dumm. Und teuer.','{andere} geht heute auf deine Kosten was trinken.','Deine Lunge hat gekündigt.','Bravo. Nicht.','Hat sie wenigstens geschmeckt?'],
+  vape:['Schon wieder im Bett am Nuckeln?','Looser! Vape zählt auch.','{andere} dankt für den Zehner aus der Dampfwolke.','Schlaf gut, {ich}. Ist ja nur 10 Franken teurer.','Mango-Eis im Bett, 10 Franken weg.'],
   wochenende:['Erlaubt. Stolz ist trotzdem niemand.','Okay, ist Wochenende. Am Montag ist fertig!','Geht durch. Diesmal.','Kostet nichts. Ausser Lunge.'],
   joker:['Joker gezogen. Glück gehabt!','{andere} schaut in die Röhre. Kein Zehner.','Gerettet. Aber der Joker ist jetzt weg.'],
   vorher:['Zählt noch nicht. Ab Neujahr wirds teuer!','Geniess sie, bald kostet sie 10 Franken.']
@@ -31,7 +32,7 @@ const serie=s=>{const heute=iso(new Date()),w=day(START);while(w.getDay()!==1)w.
     if(entries.some(e=>e.who===s&&teuer(e)&&e.date>=von&&e.date<=bis))jetzt=0;else if(heute>bis)jetzt++;
     best=Math.max(best,jetzt)}
   return{jetzt,best}};
-const gespart=s=>{const p=players[s],tage=Math.max(0,(Date.now()-new Date(START+'T00:00'))/864e5);const n=Math.max(0,tage*p.cig-live().filter(e=>e.who===s&&e.date>=START).length);
+const gespart=s=>{const p=players[s],tage=Math.max(0,(Date.now()-new Date(START+'T00:00'))/864e5);const n=Math.max(0,tage*p.cig-live().filter(e=>e.who===s&&e.date>=START&&e.art!=='vape').length);
   return{geld:n*p.preis/20,min:Math.round(n*MIN_PRO_ZIG),zig:Math.floor(n)}};
 const dauer=m=>{const t=Math.floor(m/1440),h=Math.floor(m%1440/60),x=[];if(t)x.push(t+(t===1?' Tag':' Tage'));if(h)x.push(h+(h===1?' Stunde':' Stunden'));if(!t&&m%60)x.push(m%60+' Minuten');return x.slice(0,2).join(' und ')||'0 Minuten'};
 const spruch=k=>{const l=SPRUECHE[k];return l[Math.floor(Math.random()*l.length)].replaceAll('{ich}',name(me)).replaceAll('{andere}',players[other(me)]?name(other(me)):'Die andere Person')};
@@ -63,8 +64,8 @@ function render(){
     $('nameform').hidden=!ren&&!!players.a&&!!players.b;
     $('iam').replaceChildren(...(ren?[]:SL.filter(s=>players[s]).map(s=>{const b=el('button','Ich bin '+name(s));b.type='button';b.onclick=()=>{setMe(s);render()};return b})));
     const left=Math.round((day(START)-day(today))/864e5);
-    $('status').textContent=ren?'Wie sollst du heissen?':!me?(players.a?'Wer bist du?':'Trag deinen Namen ein, dann kann es losgehen.'):left>0?`Noch ${left} ${left===1?'Tag':'Tage'} bis zum Start. Einträge bis dahin kosten nichts.`:wk(today)?`Heute ist ${fmt(today,{weekday:'long'})}. Rauchen kostet dich 10 Franken.`:`Heute ist ${fmt(today,{weekday:'long'})}. Rauchen ist erlaubt.`;
-    $('now').disabled=busy||ro;
+    $('status').textContent=ren?'Wie sollst du heissen?':!me?(players.a?'Wer bist du?':'Trag deinen Namen ein, dann kann es losgehen.'):left>0?`Noch ${left} ${left===1?'Tag':'Tage'} bis zum Start. Einträge bis dahin kosten nichts.`:wk(today)?`Heute ist ${fmt(today,{weekday:'long'})}. Rauchen und Vapen kosten dich 10 Franken.`:`Heute ist ${fmt(today,{weekday:'long'})}. Rauchen und Vapen sind erlaubt.`;
+    $('now').disabled=$('vape').disabled=busy||ro;
     $('runde').hidden=!!me||ren||!!players.a||!!rf.lokal;
     const net=offen('a')-offen('b'),g=net>0?'a':'b',sch=other(g),beide=players.a&&players.b;
     $('abr').hidden=!beide;
@@ -84,11 +85,11 @@ function render(){
   for(let i=(ym.getDay()+6)%7;i--;)cal.push(el('span'));
   for(let i=1,z=new Date(y,m+1,0).getDate();i<=z;i++){const ds=iso(new Date(y,m,i)),c=el('div',i,(wk(ds)?'':'we')+(ds===today?' today':''));
     const br=el('br');c.append(br);
-    for(const s of SL){const tl=live().filter(e=>e.who===s&&e.date===ds),k=tl.length;if(k){const h=el('span',tag(s)+(k>1?' ×'+k:''),'chip'+(tl.some(teuer)?' hot':''));h.title=name(s)+': '+k;c.append(h)}}
+    for(const s of SL)for(const v of[false,true]){const tl=live().filter(e=>e.who===s&&e.date===ds&&(e.art==='vape')===v),k=tl.length;if(k){const h=el('span',tag(s)+(v?' V':'')+(k>1?' ×'+k:''),'chip'+(tl.some(teuer)?' hot':''));h.title=name(s)+': '+k+(v?' Vape':' geraucht');c.append(h)}}
     cal.push(c)}
   $('cal').replaceChildren(...cal);
   const li=entries.slice(0,shown).map(e=>{const r=el('li',null,e.deleted?'del':''),t=el('div');t.append(el('strong',name(e.who)));
-    t.append(el('small',fmt(e.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+', '+e.time));
+    t.append(el('small',fmt(e.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+', '+e.time+(e.art==='vape'?', Vape':', Zigarette')));
     const c=costs(e.date);t.append(e.deleted?el('small','Zurückgenommen'):e.joker&&c?el('small','Joker eingesetzt, kostet nichts'):c?el('em',`10.– an ${players[other(e.who)]?name(other(e.who)):'die andere Person'}`):el('small',e.date<START?'Vor dem Start':'Wochenende, erlaubt'));r.append(t);
     if(e.who===me&&!e.deleted&&!ro){const b=el('button','Zurücknehmen');b.onclick=()=>write(()=>db.doc('entries/'+e.id).update({deleted:true}),'Zurückgenommen. Der Eintrag bleibt für euch beide sichtbar.');const w=el('div',null,'btns');if(teuer(e)&&jokerFrei(me,e.date)){const q=el('button','Joker einsetzen');q.onclick=()=>joker(db.doc('entries/'+e.id));w.append(q)}w.append(b);r.append(w)}
     return r});
@@ -99,7 +100,7 @@ function stat(){
   const l=live(),ps=SL.filter(s=>players[s]);
   const bau=(id,namen,wo)=>{const z=ps.map(s=>namen.map((_,i)=>l.filter(e=>e.who===s&&wo(e)===i).length)),max=Math.max(1,...z.flat());
     $(id).replaceChildren(...namen.map((n,i)=>{const r=el('div',null,'st'),b=el('div');r.append(el('span',n),b);ps.forEach((s,k)=>{const x=el('div',null,'bar '+s),f=el('i');f.style.width=z[k][i]/max*85+'%';x.append(f,el('span',z[k][i]));x.title=name(s)+': '+z[k][i];b.append(x)});return r}))};
-  $('wer').replaceChildren(...ps.map(s=>el('span',`${name(s)}: ${l.filter(e=>e.who===s).length} total`,'wer '+s)));
+  $('wer').replaceChildren(...ps.map(s=>el('span',`${name(s)}: ${l.filter(e=>e.who===s&&e.art!=='vape').length}× Zigarette, ${l.filter(e=>e.who===s&&e.art==='vape').length}× Vape`,'wer '+s)));
   bau('stag',['Mo','Di','Mi','Do','Fr','Sa','So'],e=>(day(e.date).getDay()+6)%7);
   bau('szeit',['Nacht (0–6)','Morgen (6–12)','Mittag (12–18)','Abend (18–24)'],e=>Math.floor(parseInt(e.time)/6));
   $('kontobox').hidden=!konto.length;
@@ -112,20 +113,23 @@ async function write(f,ok,undo,j){
   finally{busy=false;render()}
 }
 const joker=r=>write(()=>r.update({joker:true}),spruch('joker'));
-const add=(date,time)=>{const r=db.collection('entries').doc(),c=costs(date);
-  return write(()=>r.set({who:me,date,time,at:Date.now()}),spruch(date<START?'vorher':c?'woche':'wochenende')+(c?' (−10.–)':''),()=>write(()=>r.delete(),'Rückgängig gemacht.'),c&&jokerFrei(me,date)?()=>joker(r):null)};
+const add=(date,time,art)=>{const v=art==='vape';
+  if(v&&live().some(e=>e.who===me&&e.date===date&&e.art==='vape')){say('Vape ist für diesen Tag schon eingetragen. Es zählt nur einmal pro Tag.');return true}
+  const r=db.collection('entries').doc(),c=costs(date);
+  return write(()=>r.set({who:me,date,time,art:v?'vape':'zig',at:Date.now()}),spruch(date<START?'vorher':c?(v?'vape':'woche'):'wochenende')+(c?' (−10.–)':''),()=>write(()=>r.delete(),'Rückgängig gemacht.'),c&&jokerFrei(me,date)?()=>joker(r):null)};
 $('jok').onclick=()=>jok?.();
 $('zahl').onclick=()=>{const x=offen('a'),y=offen('b'),net=x-y,an=net>0?'a':'b',r=db.doc('abrechnungen/s'+konto.length);
   write(()=>r.set({a:x,b:y,von:other(an),an,betrag:Math.abs(net),date:iso(new Date()),at:Date.now()}),net?`${chf(Math.abs(net))} erhalten. Ihr seid wieder bei null.`:'Auf null gesetzt.',()=>write(()=>r.delete(),'Rückgängig gemacht.'))};
 $('sparb').onclick=()=>{spar=true;$('cig').value=players[me].cig||'';$('preis').value=players[me].preis||'';render();$('cig').focus()};
 $('sparf').onsubmit=async e=>{e.preventDefault();const cig=+$('cig').value,preis=+$('preis').value;if(await write(()=>db.doc('players/'+me).update({cig,preis}),'Gespeichert.')){spar=false;render()}};
 $('runde').onsubmit=e=>{e.preventDefault();const m=$('rl').value.trim().match(/(?:^|#)([a-z0-9]{20,40})$/);if(m)location.hash=m[1];else say('Das ist kein ganzer Link. Er endet mit # und einem langen Code.')};
-$('now').onclick=()=>{const d=new Date();add(iso(d),hm(d))};
+$('now').onclick=()=>{const d=new Date();add(iso(d),hm(d),'zig')};
+$('vape').onclick=()=>{const d=new Date();add(iso(d),hm(d),'vape')};
 $('undo').onclick=()=>last?.();
 $('lateb').onclick=()=>{const f=$('late');f.hidden=!f.hidden;$('lateb').setAttribute('aria-expanded',!f.hidden);if(!f.hidden){const d=new Date();$('ld').value=$('ld').max=iso(d);$('lt').value=hm(d)}};
 $('late').onsubmit=async e=>{e.preventDefault();const d=$('ld').value,t=$('lt').value,n=new Date();
   if(d+t>iso(n)+hm(n))return say('Der Zeitpunkt liegt in der Zukunft.');
-  if(await add(d,t)){$('late').reset();$('late').hidden=true;$('lateb').setAttribute('aria-expanded','false')}};
+  if(await add(d,t,$('la').value)){$('late').reset();$('late').hidden=true;$('lateb').setAttribute('aria-expanded','false')}};
 $('ren').onclick=()=>{ren=true;$('nick').value=name(me);render();$('nick').focus()};
 $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say('Link kopiert. Schick ihn nur deinem Kollegen: Wer ihn hat, kann mitlesen und eintragen.')}catch{say('Kopier den Link bitte oben aus der Adresszeile.')}};
 $('sw').onclick=()=>{setMe(null);uid=null;render()};

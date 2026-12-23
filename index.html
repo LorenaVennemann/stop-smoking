@@ -15,7 +15,7 @@
 <body>
 <header class="band top"><div class="in">
 <h1>Rauchfrei unter der Woche</h1>
-<p class="lead">Ab 1. Januar 2027 ist Rauchen nur noch am Samstag und Sonntag erlaubt. Jeder Eintrag von Montag bis Freitag bringt dem anderen 10 Franken, ausser du setzt einen Joker ein.</p>
+<p class="lead">Ab 1. Januar 2027 sind Rauchen und Vapen nur noch am Samstag und Sonntag erlaubt. Jeder Eintrag von Montag bis Freitag bringt dem anderen 10 Franken, ausser du setzt einen Joker ein.</p>
 <div class="duo" id="duo"></div>
 <div id="abr" hidden><strong id="schuld"></strong><button id="zahl">Geld erhalten</button><small id="wart"></small></div>
 </div></header>
@@ -28,9 +28,9 @@
 </div>
 <form class="row" id="runde" hidden><label>Habt ihr schon eine Runde? Link einfügen<input id="rl" autocomplete="off" required></label><button>Beitreten</button></form>
 <div id="log" hidden>
-<div class="row"><button class="big" id="now">Ich habe geraucht</button></div>
+<div class="row"><button class="big" id="now">Ich habe geraucht</button><button class="big" id="vape">Ich habe gevapt</button></div>
 <div><button class="txt" id="lateb" aria-expanded="false">Später nachtragen</button><button class="txt" id="ren">Namen ändern</button><button class="txt" id="share">Link kopieren</button><button class="txt" id="sw">Nicht du?</button></div>
-<form class="row" id="late" hidden><label>Tag<input type="date" id="ld" required></label><label>Uhrzeit<input type="time" id="lt" required></label><button>Eintragen</button></form>
+<form class="row" id="late" hidden><label>Was<select id="la"><option value="zig">Zigarette</option><option value="vape">Vape</option></select></label><label>Tag<input type="date" id="ld" required></label><label>Uhrzeit<input type="time" id="lt" required></label><button>Eintragen</button></form>
 </div>
 <div class="row" role="status"><p id="msg"></p><button id="jok" hidden>Joker einsetzen</button><button id="undo" hidden>Rückgängig</button></div>
 </div></section>
@@ -44,7 +44,7 @@
 
 <main class="band"><div class="in lower">
 <section><div class="head"><button id="prev" aria-label="Vorheriger Monat">‹</button><h2 id="mon"></h2><button id="next" aria-label="Nächster Monat">›</button></div>
-<div class="cal" id="cal"></div><p class="note">Gelbe Tage sind frei. Rot markierte Einträge kosten 10 Franken.</p></section>
+<div class="cal" id="cal"></div><p class="note">Gelbe Tage sind frei. Rot markierte Einträge kosten 10 Franken. V steht für Vape.</p></section>
 <section><h2>Alle Einträge</h2><ul id="list"></ul><button id="more" hidden>Mehr anzeigen</button></section>
 </div></main>
 

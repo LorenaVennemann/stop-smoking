@@ -6,13 +6,14 @@ A small tracker for two friends who only want to smoke on weekends.
 
 - Starts on 1 January 2027
 - Saturday and Sunday are free
+- Vaping counts like smoking, but only once per day
 - Every entry from Monday to Friday gives the other person CHF 10
 
 The site only counts the money. It does not handle payments.
 
 ## Features
 
-- Log a cigarette with one click, or add it later with date and time
+- Log a cigarette or vaping with one click, or add it later with date and time
 - Both people see new entries live
 - Balance for each person, month calendar and full history
 - Settle up: the person who is owed money confirms the payment
