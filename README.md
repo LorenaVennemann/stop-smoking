@@ -17,7 +17,6 @@ The site only counts the money. It does not handle payments.
 - Both people see new entries live
 - Balance for each person, month calendar and full history
 - Settle up: the person who is owed money confirms the payment
-- Button that opens the TWINT app and copies the other person's number (you still enter the amount and confirm in TWINT)
 - From 1 January 2027, entries can only be undone within a few seconds
 - Jokers that make one weekday cigarette free: one per month in the first three months, then one per quarter
 - Weekly streak with personal record
@@ -75,4 +74,4 @@ The texts in `index.html` and `app.js` have to be changed separately.
 ## Privacy
 
 The shared link ends with a secret code. Anyone who has the full link can read
-and change the entries and see the saved phone numbers, so never post it in this repository.
+and change the entries, so never post it in this repository.

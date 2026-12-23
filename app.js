@@ -27,12 +27,6 @@ const teuer=e=>costs(e.date)&&!e.joker&&!e.deleted;
 // Guthaben: alles Verdiente minus das schon Abgerechnete
 const verdient=s=>entries.filter(e=>e.who===other(s)&&teuer(e)).length*FEE;
 const offen=s=>verdient(s)-konto.reduce((n,k)=>n+(Number(k[s])||0),0);
-// TWINT: Android zeigt alle TWINT-Apps von selbst. Beim iPhone hat jede Bank eine eigene Nummer (1 bis 39), die einmal gesucht wird.
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),ANDROID=/Android/.test(navigator.userAgent),MAXAPP=39;
-let tw=false,app=0,probe=1,getippt=null;
-try{app=+localStorage.getItem('rf-twint')||0;probe=app||1}catch{}
-const appLink=n=>`twint-issuer${n}://`;
-const twintLink=()=>ANDROID?'intent://payment#Intent;action=ch.twint.action.TWINT_PAYMENT;scheme=twint;S.startingOrigin=EXTERNAL_WEB_BROWSER;end':IOS&&app?appLink(app):'';
 const credit=s=>Math.max(0,offen(s))+Math.max(0,-offen(other(s)));
 // Joker: in den ersten drei Monaten einer pro Monat, danach einer pro Quartal
 const zeitraum=d=>{const t=day(d),s=day(START),m=(t.getFullYear()-s.getFullYear())*12+t.getMonth()-s.getMonth();return m<3?'m'+m:'q'+Math.floor(m/3)};
@@ -85,13 +79,6 @@ function render(){
     $('schuld').textContent=net?`${name(sch)} schuldet ${name(g)} ${chf(Math.abs(net))}`:credit('a')?'Unentschieden: Ihr schuldet euch gleich viel.':'Ihr seid quitt.';
     $('zahl').hidden=!me||ro||(net?me!==g:!credit('a'));$('zahl').disabled=busy;$('zahl').textContent=net?'Geld erhalten':'Auf null setzen';
     $('wart').hidden=!(net&&me===sch);$('wart').textContent=`Sobald du bezahlt hast, bestätigt ${name(g)} das hier.`;
-    $('pay').hidden=!(net&&me===sch)||ren;
-    if(net&&me===sch){const b=chf(Math.abs(net)),l=twintLink(),nr=players[g].tel;
-      $('payt').textContent=`Noch nicht bezahlt: ${b} an ${name(g)}`;
-      $('twint').textContent=`Jetzt ${b} twinten`;if(l)$('twint').href=l;else $('twint').removeAttribute('href');
-      $('payi').textContent=nr?`Die Nummer ${nr} wird dabei kopiert. In TWINT auf «Senden», Nummer einfügen, ${b} eingeben, bestätigen.`:`${name(g)} hat noch keine Nummer eingetragen. Das geht unter «TWINT einrichten».`}
-    $('twf').hidden=!me||!tw;$('ios').hidden=!IOS;$('probe').href=appLink(probe);
-    $('probe').textContent=app?'Gefundene App testen':`App ${probe} von ${MAXAPP} probieren`;$('weiter').hidden=!app;
     $('sparen').replaceChildren(...SL.filter(s=>players[s]).map(s=>{const d=el('div'),p=players[s];d.append(el('h3',name(s)));
       if(!(p.cig>0&&p.preis>0)){d.append(el('p',s===me?'Gib an, wie viel du früher geraucht hast.':'Noch keine Angaben.'))}
       else{const x=gespart(s);d.append(el('div','CHF '+x.geld.toFixed(2),'geld'),el('p',today<START?'Ab Neujahr wird gezählt.':`${x.zig} Zigaretten nicht geraucht`),el('p',today<START?'':`Du lebst rund ${dauer(x.min)} länger!`.replace('Du lebst',s===me?'Du lebst':name(s)+' lebt'),'leben'))}
@@ -140,18 +127,6 @@ const add=(date,time,art)=>{const v=art==='vape';
 $('jok').onclick=()=>jok?.();
 $('zahl').onclick=()=>{const x=offen('a'),y=offen('b'),net=x-y,an=net>0?'a':'b',r=db.doc('abrechnungen/s'+konto.length);
   write(()=>r.set({a:x,b:y,von:other(an),an,betrag:Math.abs(net),date:iso(new Date()),at:Date.now()}),net?`${chf(Math.abs(net))} erhalten. Ihr seid wieder bei null.`:'Auf null gesetzt.',()=>write(()=>r.delete(),'Rückgängig gemacht.'))};
-$('twint').onclick=()=>{const l=twintLink(),nr=players[other(me)]?.tel;
-  if(nr)navigator.clipboard?.writeText(nr).catch(()=>{});
-  if(l)return;
-  if(IOS){tw=true;render();say('Such zuerst einmal deine TWINT-App.')}else say(nr?'Nummer kopiert. Öffne TWINT auf deinem Handy.':'Öffne TWINT auf deinem Handy.')};
-$('twb').onclick=()=>{tw=!tw;$('tel').value=players[me].tel||'';render()};
-$('twf').onsubmit=async e=>{e.preventDefault();const t=$('tel').value.replace(/[^\d+]/g,'');if(!/^(\+41|0041|0)7\d{8}$/.test(t))return say('Das ist keine Schweizer Handynummer.');
-  if(await write(()=>db.doc('players/'+me).update({tel:t}),'Nummer gespeichert.')&&!(IOS&&!app)){tw=false;render()}};
-const merken=n=>{app=n;try{n?localStorage.setItem('rf-twint',n):localStorage.removeItem('rf-twint')}catch{}};
-$('probe').onclick=()=>{if(app)return;const n=probe;getippt={n,t:Date.now()};setTimeout(()=>{if(!app){probe=n%MAXAPP+1;render()}},1500)};
-$('weiter').onclick=()=>{probe=app%MAXAPP+1;merken(0);render()};
-// Verlässt man die Seite kurz nach dem Probieren, hat sich die App geöffnet
-addEventListener('visibilitychange',()=>{if(document.hidden&&getippt&&Date.now()-getippt.t<15000){merken(getippt.n);probe=getippt.n;getippt=null;say('TWINT-App gefunden und gespeichert.');render()}},true);
 $('sparb').onclick=()=>{spar=true;$('cig').value=players[me].cig||'';$('preis').value=players[me].preis||'';render();$('cig').focus()};
 $('sparf').onsubmit=async e=>{e.preventDefault();const cig=+$('cig').value,preis=+$('preis').value;if(await write(()=>db.doc('players/'+me).update({cig,preis}),'Gespeichert.')){spar=false;render()}};
 $('runde').onsubmit=e=>{e.preventDefault();const m=$('rl').value.trim().match(/(?:^|#)([a-z0-9]{20,40})$/);if(m)location.hash=m[1];else say('Das ist kein ganzer Link. Er endet mit # und einem langen Code.')};
