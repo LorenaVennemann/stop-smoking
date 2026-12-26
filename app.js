@@ -2,7 +2,6 @@
 // ===== Einstellungen =====
 const START='2027-01-01',FEE=10;
 const MIN_PRO_ZIG=20; // Lebenszeit pro Zigarette in Minuten (Studie UCL, Durchschnitt)
-// Sprüche nach einem Eintrag. {ich} und {andere} werden durch eure Namen ersetzt.
 const SPRUECHE={
   woche:[
     'Willeschraft wie es nasses Nastüechli.',
@@ -49,7 +48,7 @@ const SPRUECHE={
   ],
   joker:[
     'Joker bruucht? Du Schisshaas.',
-    'Ohni Joker wärsch jetzt pleite und piinlich. So nur piinlich.',
+    'Ohni Joker wärsch jetzt pleite und peinlich. So nur peinlich.',
     'Joker zoge. Schwein gha!',
     '{andere} luegt i d Röhre. Kein Zähner.',
     'Grettet. Aber de Joker isch jetzt wägg.'
