@@ -4,11 +4,60 @@ const START='2027-01-01',FEE=10;
 const MIN_PRO_ZIG=20; // Lebenszeit pro Zigarette in Minuten (Studie UCL, Durchschnitt)
 // Sprüche nach einem Eintrag. {ich} und {andere} werden durch eure Namen ersetzt.
 const SPRUECHE={
-  woche:['Scheisse, nicht gut!','Looser!','{andere} sagt danke für den Zehner.','Ernsthaft, {ich}? Unter der Woche?','Teuerste Zigarette der Schweiz: 10 Franken das Stück.','Das war jetzt dumm. Und teuer.','{andere} geht heute auf deine Kosten was trinken.','Deine Lunge hat gekündigt.','Bravo. Nicht.','Hat sie wenigstens geschmeckt?'],
-  vape:['Schon wieder im Bett am Nuckeln?','Looser! Vape zählt auch.','{andere} dankt für den Zehner aus der Dampfwolke.','Schlaf gut, {ich}. Ist ja nur 10 Franken teurer.','Mango-Eis im Bett, 10 Franken weg.'],
-  wochenende:['Erlaubt. Stolz ist trotzdem niemand.','Okay, ist Wochenende. Am Montag ist fertig!','Geht durch. Diesmal.','Kostet nichts. Ausser Lunge.'],
-  joker:['Joker gezogen. Glück gehabt!','{andere} schaut in die Röhre. Kein Zehner.','Gerettet. Aber der Joker ist jetzt weg.'],
-  vorher:['Zählt noch nicht. Ab Neujahr wirds teuer!','Geniess sie, bald kostet sie 10 Franken.']
+  woche:[
+    'Willeschraft wie es nasses Nastüechli.',
+    '{ich}, sogar en Goldfisch het länger durchghebt.',
+    'Null Disziplin. Aber Hauptsach e grossi Schnurre a Neujahr.',
+    'Du stinksch. Und zahlsch no defür.',
+    'Es Stuck Papier mit Chrut drin het di besiegt. Bravo.',
+    '{andere} het meh Rückgrat. Und jetzt au meh Gäld.',
+    'Piinlich, {ich}. Eifach nur piinlich.',
+    'So wott di au niemer küsse.',
+    'Gratuliere, du bisch jetzt offiziell de Sponsor vo {andere}.',
+    'Schwach. Schwächer. {ich}.',
+    'Scheisse, nöd guet!',
+    'Du Looser!',
+    '{andere} seit merci für de Zähner.',
+    'Ernsthaft, {ich}? Under de Wuche?',
+    'Tüürschti Zigi vo de Schwiiz: 10 Stutz s Stuck.',
+    'Das isch jetzt dumm gsi. Und tüür.',
+    '{andere} gaht hüt uf dini Chöschte eis go zieh.',
+    'Dini Lunge het kündigt.',
+    'Bravo. Nöd.',
+    'Het si wenigstens guet gschmöckt?'
+  ],
+  vape:[
+    'Erwachse si und am USB-Stick nuggele. Respekt.',
+    'Chasch ohni Nuggi nöd iischlafe, {ich}?',
+    'Du schmöcksch wie en explodierte Chätschgummi-Automat.',
+    'Nöd emal im Ligge hesch di im Griff.',
+    '{andere} schlaft hüt 10 Stutz riicher ii. Und du als Looser.',
+    'Scho wider im Bett am Nuggele?',
+    'Du Looser! Vape zellt au.',
+    '{andere} seit merci für de Zähner us de Dampfwulche.',
+    'Schlaf guet, {ich}. Isch ja nur 10 Stutz tüürer.',
+    'Mango-Ice im Bett, 10 Stutz wägg.'
+  ],
+  wochenende:[
+    'Foif Täg durchghebt, und scho hangsch wider dra.',
+    'Erlaubt, aber erbärmlich.',
+    'Gratis blamiert. Au schön.',
+    'Erlaubt. Stolz isch trotzdem niemer.',
+    'Okay, isch Wuchenänd. Am Mäntig isch fertig!',
+    'Gaht dure. Das Mal.',
+    'Choschtet nüt. Usser d Lunge.'
+  ],
+  joker:[
+    'Joker bruucht? Du Schisshaas.',
+    'Ohni Joker wärsch jetzt pleite und piinlich. So nur piinlich.',
+    'Joker zoge. Schwein gha!',
+    '{andere} luegt i d Röhre. Kein Zähner.',
+    'Grettet. Aber de Joker isch jetzt wägg.'
+  ],
+  vorher:[
+    'Zellt nonig. Ab Neujahr wirds tüür!',
+    'Gnüss si, bald choschtet si 10 Stutz.'
+  ]
 };
 // ===== Ab hier Logik =====
 const $=i=>document.getElementById(i),SL=['a','b'];
@@ -42,7 +91,7 @@ const serie=s=>{const heute=iso(new Date()),w=day(START);while(w.getDay()!==1)w.
 const gespart=s=>{const p=players[s],tage=Math.max(0,(Date.now()-new Date(START+'T00:00'))/864e5);const n=Math.max(0,tage*p.cig-live().filter(e=>e.who===s&&e.date>=START&&e.art!=='vape').length);
   return{geld:n*p.preis/20,min:Math.round(n*MIN_PRO_ZIG),zig:Math.floor(n)}};
 const dauer=m=>{const t=Math.floor(m/1440),h=Math.floor(m%1440/60),x=[];if(t)x.push(t+(t===1?' Tag':' Tage'));if(h)x.push(h+(h===1?' Stunde':' Stunden'));if(!t&&m%60)x.push(m%60+' Minuten');return x.slice(0,2).join(' und ')||'0 Minuten'};
-const spruch=k=>{const l=SPRUECHE[k];return l[Math.floor(Math.random()*l.length)].replaceAll('{ich}',name(me)).replaceAll('{andere}',players[other(me)]?name(other(me)):'Die andere Person')};
+const spruch=k=>{const l=SPRUECHE[k];return l[Math.floor(Math.random()*l.length)].replaceAll('{ich}',name(me)).replaceAll('{andere}',players[other(me)]?name(other(me)):'Di ander Person')};
 const wochen=n=>n+(n===1?' Woche':' Wochen');
 const tag=s=>{const a=name(s),b=name(other(s));return a[0].toUpperCase()===b[0].toUpperCase()&&players[other(s)]?a.slice(0,2)+(a.slice(0,2)===b.slice(0,2)?(s==='a'?1:2):''):a[0].toUpperCase()};
 const say=(t,u,j)=>{$('msg').textContent=t;last=u||null;jok=j||null;$('undo').hidden=!u;$('jok').hidden=!j;clearTimeout(timer);if(u)timer=setTimeout(()=>say(''),12000)};
